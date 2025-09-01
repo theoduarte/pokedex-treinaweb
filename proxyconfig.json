@@ -1,0 +1,7 @@
+{
+  "/pokeapi/pokedex/*": {
+    "target": "https://dev.treinaweb.com.br",
+    "secure": false,
+    "changeOrigin": true
+  }
+}

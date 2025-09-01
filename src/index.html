@@ -11,7 +11,7 @@
 <body ng-app="pokedexApp" >
 
    <div class="App" ng-controller="PokeDexController as vm">
-      <img class="pokeball-back" id="pokeballBack" src="https://hanashiro.github.io/pokedex/images/pokeball.svg" />
+      <img roll-on-scroll class="pokeball-back" id="pokeballBack" src="https://hanashiro.github.io/pokedex/images/pokeball.svg" />
 
       <input type="text" id="pokeFilter" placeholder="Search" ng-model="vm.search" />
 
@@ -20,12 +20,14 @@
          <input type="text"  ng-model="trw.myTitle" />
       </div>
 
-      <ul class="poke-list" id="pokeList">
+      <ul class="poke-list" id="pokeList" bg-treinaweb>
          <poke-list-item-component ng-repeat="pkm in vm.pkmList" pkm="pkm"></poke-list-item-component>
       </ul>
    </div>
 
    <input-text-counter></input-text-counter>
+
+   <text-area-trw my-func="vm.print" text="vm.myTitle" ></text-area-trw>
 
    <div ng-init="a = 6">
       App AngularJs: {{ a + 2 }}
@@ -41,17 +43,25 @@
       <button ng-click="myStyle = {'color': 'red'}" >Click Me</button>
    </div>
 
+   <p ng-init="myVar = 'TreinaWeb'" >{{ myVar | trwFilter }}</p>
+
    HTML Comum: {{ 5 + 2 }}
    <app-root></app-root>
    <script src="http://cdnjs.cloudflare.com/ajax/libs/angular.js/1.6.4/angular.min.js" ></script>
    <script src="http://cdnjs.cloudflare.com/ajax/libs/angular.js/1.6.4/angular-route.min.js" ></script>
 
    <script src="assets/js/App.js" ></script>
+   <script src="assets/js/services/TrwApiFactory.js" ></script>
    <script src="assets/js/controllers/myController.js" ></script>
    <script src="assets/js/controllers/PokeDexController.js" ></script>
    <script src="assets/js/components/InputTextCounter/inputTextCounter.js" ></script>
    <script src="assets/js/filters/NumberFormatterFilter.js" ></script>
    <script src="assets/js/components/PokeListItem/PokeListItemComponent.js" ></script>
+   <script src="assets/js/directives/TextAreaTrw/textAreaTrw.js" ></script>
+   <script src="assets/js/directives/BgTreinaweb.js" ></script>
+   <script src="assets/js/directives/RollOnScrollDirective.js" ></script>
+   <script src="assets/js/filters/trwFilter.js" ></script>
+
    <script>
       // var app = angular.module('pokedexApp', []);
 

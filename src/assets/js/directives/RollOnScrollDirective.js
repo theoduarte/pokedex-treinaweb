@@ -1,5 +1,4 @@
-angular.module('pokedexApp')
-.directive('rollOnScroll', function(){
+angular.module('pokedexApp').directive('rollOnScroll', function(){
     return {
         restrict: 'A',
         link: function(scope, elem, attrs){
