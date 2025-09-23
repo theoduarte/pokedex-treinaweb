@@ -1,0 +1,21 @@
+name: TreinaWeb Workflow
+
+on:
+  push:
+    branches:
+    - main
+    - release/*
+  workflow_dispatch:
+    
+
+jobs:
+  trw_job:
+    name: deploy to staging
+    runs-on: ubuntu-22.04
+    steps:
+      - run: echo "Hello World!"
+      - name: Checkout
+        uses: actions/checkout@v5.0.0
+      - run: |
+          echo "The repository ${{ github.repository }} contains the following files:"
+          tree
